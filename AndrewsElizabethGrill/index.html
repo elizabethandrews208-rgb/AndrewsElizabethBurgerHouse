@@ -1,40 +1,179 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AndrewsElizabeth &amp; Grill Burger House – Order Online</title>
+<title>Ember &amp; Grill Burger House – Order Online</title>
 <link rel="stylesheet" href="Styles.css">
 </head>
-<body>
-<header><div class="w"><div class="top">
-<div class="logo">EMBER <b>&amp;</b> GRILL<small>BURGER HOUSE</small></div>
-<button class="cartbtn" id="cb">🛒 Cart · <span id="cc">0</span></button></div>
-<input class="search" id="s" placeholder="Search your favourite meal…">
-<div class="chips" id="chips"></div></div></header>
+<body data-page="home">
+
+<header><div class="w">
+  <div class="top">
+    <!-- LOGO (inline SVG – replace with <img src="images/logo.png"> if you have a logo file) -->
+    <a class="brand" href="#home" aria-label="Ember &amp; Grill home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#d7261e"/>
+        <path d="M32 8c3 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-1-6-1-12 2-18z" fill="#ff9d1c"/>
+        <path d="M12 38h40a20 14 0 0 0-40 0z" fill="#f4c27a"/>
+        <rect x="12" y="40" width="40" height="4" rx="2" fill="#4a2a18"/>
+        <path d="M12 46h40a20 10 0 0 1-40 0z" fill="#e8b068"/>
+      </svg>
+      <div class="logo">EMBER <b>&amp;</b> GRILL<small>BURGER HOUSE</small></div>
+    </a>
+
+    <nav class="links" id="nav">
+      <a href="#home" data-p="home">Menu</a>
+      <a href="#about" data-p="about">About</a>
+      <a href="#services" data-p="services">Services</a>
+      <a href="#contact" data-p="contact">Contact</a>
+    </nav>
+
+    <button class="cartbtn" id="cb">🛒 Cart · <span id="cc">0</span></button>
+    <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div id="menuBar">
+    <input class="search" id="s" placeholder="Search your favourite meal…">
+    <div class="chips" id="chips"></div>
+  </div>
+</div></header>
+
 <main class="w">
-<section class="hero"><div><span class="tag">HOT &amp; FRESH</span>
-<h1>Flame‑Grilled <em>Perfection</em>
-</h1>
-<p>100% real beef, grilled to order and packed with flavour.</p><button id="hb">Order now →</button></div><div class="big">🍔</div></section>
-<div id="menu"></div>
+
+  <!-- HOME / MENU -->
+  <div class="page" id="p-home">
+    <section class="hero">
+      <div class="in">
+        <span class="tag">HOT &amp; FRESH</span>
+        <h1>Flame‑Grilled <em>Perfection</em></h1>
+        <p>100% real beef, grilled to order and packed with flavour.</p>
+        <button id="hb">Order now →</button>
+        <a class="btn alt" href="#about">Our story</a>
+      </div>
+    </section>
+    <div class="feat">
+      <div><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=70" alt="Juicy beef burger" loading="lazy"><p>🔥 Flame‑grilled</p></div>
+      <div><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=70" alt="Fresh ingredients" loading="lazy"><p>🥬 Fresh ingredients</p></div>
+      <div><img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&q=70" alt="Fast delivery" loading="lazy"><p>🛵 Fast delivery</p></div>
+    </div>
+    <div id="menu"></div>
+    <section class="promo">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=70" alt="Burger and fries combo" loading="lazy">
+      <div><span class="tag">COMBO DEAL</span><h2>Burger + Fries + Drink</h2><p>Make it a meal. Add any burger, fries and a drink to your cart and order in one tap.</p><a class="btn" href="https://wa.me/2348136590674?text=Hi%20Ember%20%26%20Grill%2C%20I%27d%20like%20the%20combo%20deal" target="_blank" rel="noopener" style="align-self:flex-start">Ask about combos</a></div>
+    </section>
+    <h2 class="sec-t">Fresh from the grill</h2>
+    <div class="gal">
+      <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=500&q=70" alt="Cheeseburger" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=500&q=70" alt="Burger close-up" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=500&q=70" alt="Crispy fries" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=500&q=70" alt="Chicken burger" loading="lazy">
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page" id="p-about">
+    <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=70')"><h1>About Ember &amp; Grill</h1></div>
+    <div class="two">
+      <div>
+        <h2 style="margin-bottom:12px">Real fire. Real beef. Real fast.</h2>
+        <p>Ember &amp; Grill Burger House started with one grill and one simple rule: cook every burger to order, over real flame, with fresh ingredients.</p>
+        <p>No shortcuts, no pre-cooked patties. Just juicy beef, soft buns, crisp veg and sauces made in-house every morning.</p>
+        <p>Order online, confirm on WhatsApp, and we’ll have it hot at your door or ready for pickup.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=70" alt="Freshly grilled burger and fries" loading="lazy">
+    </div>
+    <div class="stats"><div><b>100%</b>Real beef</div><div><b>Daily</b>Fresh ingredients</div><div><b>Hot</b>Cooked to order</div></div>
+    <h2 class="sec-t">Inside our kitchen</h2>
+    <div class="feat">
+      <div><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=70" alt="Chef cooking" loading="lazy"><p>👨‍🍳 Our chefs</p></div>
+      <div><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=70" alt="Grilling beef patties" loading="lazy"><p>🔥 Real fire grill</p></div>
+      <div><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=70" alt="Restaurant interior" loading="lazy"><p>🏠 Our space</p></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="page" id="p-services">
+    <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1400&q=70')"><h1>Our Services</h1></div>
+    <div class="svc">
+      <div class="c"><img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=70" alt="Delivery rider" loading="lazy"><div class="t"><h3>🛵 Delivery</h3><p>Hot meals brought to your door. Tell us your address at checkout and we confirm on WhatsApp.</p></div></div>
+      <div class="c"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=70" alt="Pickup order" loading="lazy"><div class="t"><h3>🏪 Pickup</h3><p>Order ahead and collect fresh from the kitchen — no waiting in line.</p></div></div>
+      <div class="c"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Party catering platters" loading="lazy"><div class="t"><h3>🎉 Events &amp; Catering</h3><p>Birthdays, office lunches and parties. Burger platters made in bulk — message us for a quote.</p></div></div>
+      <div class="c"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=70" alt="Grilled meat" loading="lazy"><div class="t"><h3>🔥 Custom Orders</h3><p>No onions? Extra spicy? Add notes to your order and we’ll cook it your way.</p></div></div>
+    </div>
+    <h2 class="sec-t">Our Products</h2>
+    <p style="color:#7a6a60;margin-bottom:6px">Everything we serve, cooked fresh to order. Tap “Add” to put it in your cart.</p>
+    <div id="svcProducts"></div>
+    <section class="promo">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=70" alt="Grilled platter for events" loading="lazy">
+      <div><span class="tag">PARTIES &amp; EVENTS</span><h2>Planning an event?</h2><p>Tell us your date and guest count and we’ll send a quote for burger platters.</p><a class="btn" href="https://wa.me/2348136590674?text=Hi%20Ember%20%26%20Grill%2C%20I%27d%20like%20a%20catering%20quote" target="_blank" rel="noopener" style="align-self:flex-start">Get a quote</a></div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="p-contact">
+    <div class="phead" style="background-image:url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1400&q=70')"><h1>Contact Us</h1></div>
+    <div class="cgrid">
+      <div class="info">
+        <img class="cimg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=70" alt="Ember &amp; Grill food" loading="lazy">
+        <div><span class="i">📍</span><div><b>Address</b><br>Your street address here, Lagos, Nigeria</div></div>
+        <div><span class="i">📞</span><div><b>Phone / WhatsApp</b><br><a href="https://wa.me/2348136590674" target="_blank" rel="noopener">+234 813 659 0674</a></div></div>
+        <div><span class="i">🕐</span><div><b>Hours</b><br>Open daily, 10:00 AM – 10:00 PM</div></div>
+        <div><span class="i">✉️</span><div><b>Email</b><br><a href="mailto:hello@emberandgrill.com">hello@emberandgrill.com</a></div></div>
+      </div>
+      <!-- MAP: change the q= value to your exact address -->
+      <div class="map">
+        <iframe title="Ember &amp; Grill location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Lagos,Nigeria&amp;output=embed"></iframe>
+      </div>
+    </div>
+    <div class="cform">
+      <h3>Send us a message</h3>
+      <input class="f" id="cn" placeholder="Your name">
+      <input class="f" id="cm" type="email" placeholder="Email (optional)">
+      <textarea class="f" id="ct" rows="4" placeholder="How can we help?"></textarea>
+      <button class="wa" id="cs">Send via WhatsApp</button>
+    </div>
+  </div>
+
 </main>
-<footer>Open daily · Orders confirmed on WhatsApp · Pay on delivery or by transfer<br>Questions? <a href="https://wa.me/2348136590674" target="_blank" rel="noopener">WhatsApp +234 813 659 0674</a></footer>
+
+<!-- FOOTER -->
+<footer><div class="w">
+  <div class="fg">
+    <div>
+      <a class="brand" href="#home">
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#d7261e"/><path d="M32 8c3 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 4 3 6 5 6-1-6-1-12 2-18z" fill="#ff9d1c"/></svg>
+        <div class="logo">EMBER <b>&amp;</b> GRILL<small>BURGER HOUSE</small></div>
+      </a>
+      <p style="font-size:.9rem;line-height:1.5">Flame‑grilled burgers made fresh to order.</p>
+    </div>
+    <div><h4>Explore</h4><a href="#home">Menu</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><h4>Hours</h4><p style="font-size:.9rem">Open daily<br>10:00 AM – 10:00 PM</p></div>
+    <div><h4>Get in touch</h4><a href="https://wa.me/2348136590674" target="_blank" rel="noopener">WhatsApp +234 813 659 0674</a><a href="#contact">Find us on the map</a><p style="font-size:.85rem;margin-top:6px">Pay on delivery or by transfer</p></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Ember &amp; Grill Burger House. All rights reserved.</div>
+</div></footer>
+
 <a class="fab" href="https://wa.me/2348136590674?text=Hi%20Ember%20%26%20Grill%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+
 <div id="ov"></div>
-<aside id="dr"><div class="dh"><strong>Your order</strong><button class="x" id="cx">×</button>
-</div>
-<div class="db"><div id="ci">
-</div>
-<div class="seg"><button data-m="Delivery" class="on">🛵 Delivery</button><button data-m="Pickup">🏪 Pickup</button></div>
-<input class="f" id="nm" placeholder="Your name"><input class="f" id="ph" type="tel" placeholder="Phone number">
-<input class="f" id="ad" placeholder="Delivery address"><textarea class="f" id="nt" rows="2" placeholder="Notes (no onions, extra spicy…)"></textarea></div>
-<div class="df"><div class="tot"><span>Total</span>
-<span id="tt">₦0</span>
-</div><p class="err" id="er"></p>
-<button class="wa" id="wa">Order on WhatsApp</button>
-</div>
+<aside id="dr">
+  <div class="dh"><strong>Your order</strong><button class="x" id="cx">×</button></div>
+  <div class="db">
+    <div id="ci"></div>
+    <div class="seg"><button data-m="Delivery" class="on">🛵 Delivery</button><button data-m="Pickup">🏪 Pickup</button></div>
+    <input class="f" id="nm" placeholder="Your name">
+    <input class="f" id="ph" type="tel" placeholder="Phone number">
+    <input class="f" id="ad" placeholder="Delivery address">
+    <textarea class="f" id="nt" rows="2" placeholder="Notes (no onions, extra spicy…)"></textarea>
+  </div>
+  <div class="df">
+    <div class="tot"><span>Total</span><span id="tt">₦0</span></div>
+    <p class="err" id="er"></p>
+    <button class="wa" id="wa">Order on WhatsApp</button>
+  </div>
 </aside>
-<script src="script.js">
-</script>
+
+<script src="script.js"></script>
 </body>
 </html>
